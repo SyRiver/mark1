@@ -5,6 +5,7 @@ window.__ModuleLoader__.load({
     const h = React.createElement
     const { useState, useEffect, useRef, useMemo, useCallback, useSyncExternalStore } = React
     const API = '/agent-pulse-api'
+    const DESKTOP_URL = 'https://github.com/SyRiver/mark1/releases/latest/download/AgentPulse-Desktop.zip'
 
     const DICT = {
       en: {
@@ -46,6 +47,9 @@ window.__ModuleLoader__.load({
         dshAccount: 'DSH account', estimated: 'estimated', tasksToday: 'today',
         customHint: 'Advanced: map JSON dot paths for relays with a non-standard billing response.',
         sectionAdvanced: 'Advanced JSON mapping', refreshHint: '500–5000 ms',
+        desktopTitle: 'Desktop floating window',
+        desktopBody: 'A native Windows floating card with the same monitors; download, unzip and run AgentPulse.exe.',
+        desktopDownload: 'Download desktop app',
         testOk: 'Connection OK', testFail: 'Connection failed', toastSaved: 'Settings saved',
         toastKeyCleared: 'Saved key cleared', noKey: 'No API key',
       },
@@ -88,6 +92,9 @@ window.__ModuleLoader__.load({
         dshAccount: 'DSH 账号', estimated: '折算', tasksToday: '今日',
         customHint: '高级：为中转站的非常规账单响应配置 JSON 路径。',
         sectionAdvanced: '高级 JSON 映射', refreshHint: '500–5000 毫秒',
+        desktopTitle: '桌面悬浮窗',
+        desktopBody: '原生 Windows 悬浮卡片，监控项与这里相同；下载解压后运行 AgentPulse.exe。',
+        desktopDownload: '下载桌面版',
         testOk: '连接成功', testFail: '连接失败', toastSaved: '设置已保存',
         toastKeyCleared: '已清除保存的 Key', noKey: '未设置 API Key',
       },
@@ -660,6 +667,17 @@ window.__ModuleLoader__.load({
               h('input', { className: 'ap-input', placeholder: 'today requests path', value: custom.todayRequestsPath || '', onChange: (event) => setCustom('todayRequestsPath', event.target.value) }),
             ),
           ) : null,
+        ),
+        h('div', { className: 'ap-group' },
+          h('div', { className: 'ap-group-title' }, dict.desktopTitle),
+          h('div', { className: 'ap-hint' }, dict.desktopBody),
+          h('a', {
+            className: 'ap-btn primary',
+            href: DESKTOP_URL,
+            target: '_blank',
+            rel: 'noreferrer',
+            style: { display: 'inline-block', textDecoration: 'none', textAlign: 'center' },
+          }, dict.desktopDownload),
         ),
         status ? h('div', { className: `ap-status ${status.ok ? 'ok' : 'err'}` }, status.text) : null,
         h('div', { className: 'ap-actions-row' },

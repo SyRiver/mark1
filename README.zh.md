@@ -37,6 +37,14 @@ dsh plugin --profile <profile> add <路径或 Git 地址>
 
 或在 DSH Web UI 中打开 **插件 → 添加插件**，选择本目录/仓库。插件是 profile bundle，重启后仍生效。
 
+## 桌面悬浮窗
+
+DSH 插件本身是 DSH Web UI 内的悬浮层。要得到和原桌面程序一样的原生 Windows 悬浮窗，请从同一个 Release 下载 **桌面 companion**：
+
+[AgentPulse-Desktop.zip](https://github.com/SyRiver/mark1/releases/latest/download/AgentPulse-Desktop.zip)
+
+解压后运行 `AgentPulse.exe`。它使用相同的 CPU 温度、Agent 客户端和 DSH 用量逻辑，配置保存在 `%APPDATA%\AgentPulse`，不需要安装 Python。桌面 companion 仅支持 Windows；用量页读取本机 DSH 会话。
+
 ## 配置你自己的数据
 
 点击卡片右上角齿轮。

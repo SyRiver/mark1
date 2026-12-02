@@ -1,4 +1,4 @@
-﻿const VERSION = '0.1.0'
+﻿const VERSION = '0.1.1'
 // Bump this when Host-half modules change in a running install; a fresh dsh
 // process does not need it, but a hot-reloaded bundle can otherwise reuse the
 // previous ESM module instance.
@@ -273,6 +273,7 @@ export async function apply(ctx) {
   )
   app.start()
 }
+
 
 
 

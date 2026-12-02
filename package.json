@@ -1,6 +1,6 @@
-{
+﻿{
   "name": "dsh-agent-pulse",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A draggable floating monitor for DSH: CPU temperature, agent-client usage, DSH usage, and a relay usage source you configure yourself.",
   "type": "module",
   "license": "MIT",
@@ -52,3 +52,4 @@
     }
   }
 }
+

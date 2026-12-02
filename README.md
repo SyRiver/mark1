@@ -36,6 +36,14 @@ dsh plugin --profile <profile> add <path-or-git-url>
 
 Or, from the DSH Web UI, open **Plugins → Add plugin** and choose this directory/repository. The plugin is a profile bundle and survives restart. The floating card is enabled when the plugin is enabled.
 
+## Desktop floating window
+
+The DSH plugin is an overlay inside the DSH Web UI. For a native Windows floating window like the original desktop app, download the **desktop companion** from the same release:
+
+[AgentPulse-Desktop.zip](https://github.com/SyRiver/mark1/releases/latest/download/AgentPulse-Desktop.zip)
+
+Unzip it and run `AgentPulse.exe`. It uses the same CPU-temperature, agent-client and DSH-usage logic, stores settings in `%APPDATA%\AgentPulse`, and needs no Python installation. The desktop companion is Windows-only; it reads local DSH sessions for the usage page.
+
 ## Configure your own data
 
 Open the gear in the card header.

@@ -1,4 +1,9 @@
 node_modules/
+__pycache__/
+*.py[cod]
+desktop/build/
+desktop/dist/
+desktop/*.spec
 *.tgz
 *.log
 .DS_Store
