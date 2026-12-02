@@ -2,7 +2,7 @@
 // Bump this when Host-half modules change in a running install; a fresh dsh
 // process does not need it, but a hot-reloaded bundle can otherwise reuse the
 // previous ESM module instance.
-const MODULE_REVISION = '19'
+const MODULE_REVISION = '22'
 
 const [{ DshUsage }, { Monitor }, { RelayUsage, testUsage }, settingsModule] = await Promise.all([
   import(`./lib/session-usage.js?v=${MODULE_REVISION}`),
@@ -228,6 +228,23 @@ async function dispatch(app, method, url, bodyText) {
 
 async function handleNode(app, req, res) {
   try {
+    const remote = req.socket && req.socket.remoteAddress
+    if (remote && !['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(remote)) {
+      sendJson(res, 403, { ok: false, error: 'local access only' })
+      return
+    }
+    const origin = req.headers.origin
+    if (origin) {
+      try {
+        const originUrl = new URL(origin)
+        const allowedUrl = new URL(app.ctx.webServer.getOrigin())
+        const loopback = ['127.0.0.1', 'localhost', '[::1]', '::1']
+        if (originUrl.port !== allowedUrl.port || !loopback.includes(originUrl.hostname)) {
+          sendJson(res, 403, { ok: false, error: 'origin not allowed' })
+          return
+        }
+      } catch {}
+    }
     const bodyText = req.method === 'POST' ? await readNodeBody(req) : ''
     const url = new URL(req.url || '/', 'http://127.0.0.1')
     const result = await dispatch(app, req.method, url, bodyText)
@@ -256,6 +273,9 @@ export async function apply(ctx) {
   )
   app.start()
 }
+
+
+
 
 
 

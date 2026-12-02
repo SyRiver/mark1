@@ -24,6 +24,7 @@ window.__ModuleLoader__.load({
         maskTitles: 'Mask task titles', refresh: 'Refresh interval (ms)', tempSource: 'Temperature source',
         tempAuto: 'Auto (HWiNFO → LHM → ACPI)', tempHwinfo: 'HWiNFO shared memory',
         tempLhm: 'LibreHardwareMonitor WMI', tempAcpi: 'ACPI thermal zone', tempOff: 'Off',
+        tempHint: 'Reads real sensors only; shows -- when none is available.',
         usageSource: 'Usage source', enableRelay: 'Enable custom relay', label: 'Display name',
         provider: 'Provider', providerAuto: 'Auto detect',
         providerOneapi: 'OpenAI-compatible relay (OneAPI/NewAPI)', providerDeepseek: 'DeepSeek official',
@@ -65,6 +66,7 @@ window.__ModuleLoader__.load({
         maskTitles: '任务名脱敏', refresh: '刷新间隔 (毫秒)', tempSource: '温度来源',
         tempAuto: '自动（HWiNFO → LHM → ACPI）', tempHwinfo: 'HWiNFO 共享内存',
         tempLhm: 'LibreHardwareMonitor WMI', tempAcpi: 'ACPI 温区', tempOff: '关闭',
+        tempHint: '只读取真实传感器；不可用时显示 --。',
         usageSource: '用量来源', enableRelay: '启用自定义中转站', label: '显示名称',
         provider: '服务商', providerAuto: '自动识别',
         providerOneapi: 'OpenAI 兼容中转站（OneAPI/NewAPI）', providerDeepseek: 'DeepSeek 官方',
@@ -430,6 +432,7 @@ window.__ModuleLoader__.load({
             ))
           : h('div', { className: 'ap-note' }, dict.noTasks),
         dsh.accountError ? h('div', { className: 'ap-note ap-error' }, dsh.accountError) : null,
+        dsh.lastError ? h('div', { className: 'ap-note ap-error' }, dsh.lastError) : null,
       )
     }
 
@@ -603,7 +606,7 @@ window.__ModuleLoader__.load({
           h(Field, { label: dict.refresh, hint: dict.refreshHint },
             h('input', { className: 'ap-input', type: 'number', min: 500, max: 5000, step: 100, value: draft.refreshMs || 1000, onChange: (event) => setRoot('refreshMs', Number(event.target.value)) }),
           ),
-          h(Field, { label: dict.tempSource, hint: dict.privacy },
+          h(Field, { label: dict.tempSource, hint: dict.tempHint },
             h('select', { className: 'ap-select', value: draft.temperatureMode || 'auto', onChange: (event) => setRoot('temperatureMode', event.target.value) },
               h('option', { value: 'auto' }, dict.tempAuto),
               h('option', { value: 'hwinfo' }, dict.tempHwinfo),
