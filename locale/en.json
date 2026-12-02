@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Agent Pulse",
+    "description": "A draggable floating card inside the DSH Web UI. It shows CPU, memory and network, CPU temperature from HWiNFO shared memory, LibreHardwareMonitor WMI or the ACPI thermal zone (and shows no value rather than inventing one), the process usage of Codex, MiMo, DSH and WorkBuddy, today's local DSH session usage, and the balance and today spend of a relay you configure with your own base URL and API key. Open the card at the top-right; the gear opens settings for the relay, temperature source, refresh interval and masking. CPU temperature and per-process sampling are Windows-only. The API key is stored in the DSH credential store and is never returned to the page.",
+    "detail": "docs/DETAIL.md"
+  }
+}

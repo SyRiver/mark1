@@ -1,0 +1,54 @@
+{
+  "name": "dsh-agent-pulse",
+  "version": "0.1.0",
+  "description": "A draggable floating monitor for DSH: CPU temperature, agent-client usage, DSH usage, and a relay usage source you configure yourself.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Agent Pulse contributors",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "monitor",
+    "cpu-temperature",
+    "usage"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OWNER/dsh-agent-pulse.git"
+  },
+  "homepage": "https://github.com/OWNER/dsh-agent-pulse",
+  "bugs": {
+    "url": "https://github.com/OWNER/dsh-agent-pulse/issues"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "monitor.ps1",
+    "lib/*.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "assets",
+    "screenshots.json",
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  }
+}

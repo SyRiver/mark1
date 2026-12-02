@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Agent Pulse",
+    "description": "DSH Web 界面里的可拖动悬浮卡片：展示 CPU、内存、网络，CPU 温度（HWiNFO 共享内存 / LibreHardwareMonitor WMI / ACPI 温区，取不到就显示 --，绝不伪造），Codex、MiMo、DSH、WorkBuddy 的进程占用，今日 DSH 本地会话用量，以及用户自行填写 Base URL 和 API Key 的中转站余额与今日消费。卡片默认在右上角；齿轮打开设置，可配置中转站、温度来源、刷新间隔和脱敏。CPU 温度与逐进程采样仅支持 Windows。API Key 保存在 DSH 凭据库，不会回传到页面。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}
