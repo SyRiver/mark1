@@ -4,7 +4,7 @@
   "description": "A draggable floating monitor for DSH: CPU temperature, agent-client usage, DSH usage, and a relay usage source you configure yourself.",
   "type": "module",
   "license": "MIT",
-  "author": "Agent Pulse contributors",
+  "author": "SyRiver",
   "keywords": [
     "dsh",
     "dsh-plugin",
@@ -15,11 +15,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/OWNER/dsh-agent-pulse.git"
+    "url": "git+https://github.com/SyRiver/mark1.git"
   },
-  "homepage": "https://github.com/OWNER/dsh-agent-pulse",
+  "homepage": "https://github.com/SyRiver/mark1",
   "bugs": {
-    "url": "https://github.com/OWNER/dsh-agent-pulse/issues"
+    "url": "https://github.com/SyRiver/mark1/issues"
   },
   "exports": {
     ".": "./index.js",
