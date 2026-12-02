@@ -8,4 +8,4 @@ desktop/*.spec
 *.log
 .DS_Store
 Thumbs.db
-_*
+/_*
